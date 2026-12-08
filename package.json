@@ -1,0 +1,12 @@
+{
+  "name": "dhane-profile-banner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render:banner": "node scripts/render-banner.js"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1",
+    "three": "0.176.0"
+  }
+}

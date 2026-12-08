@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="130" viewBox="0 0 850 130" role="img" aria-labelledby="title">
-  <title id="title">&gt; Hey, I'm Dhane 😎 | Just a Chill Guy Who Codes and Turning Coffee &amp; StackOverflow Into Production Apps.</title>
+  <title id="title">&gt; Hey, I'm Dhanesha (aka dhane). Java and Spring Boot feel like my first language. Currently learning networking, DevOps, and AWS.</title>
   <defs>
     <linearGradient id="neon">
       <stop stop-color="#00F7FF"/>
@@ -89,10 +89,10 @@
   </g>
   <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
     <g clip-path="url(#headline)">
-      <text x="153" y="55" font-size="29" font-weight="bold" fill="#e8fcff"><tspan fill="#00F7FF">&gt;</tspan> Hey, I'm Dhane 😎</text>
+      <text x="153" y="55" font-size="29" font-weight="bold" fill="#e8fcff"><tspan fill="#00F7FF">&gt;</tspan> Hey, I'm Dhanesha</text>
       <rect class="cursor" x="475" y="34" width="10" height="23" rx="1" fill="#00F7FF"/>
     </g>
-    <text x="153" y="83" font-size="16" fill="#e2cbff"><tspan fill="#bb78ff">|</tspan> Just a Chill Guy Who Codes and Turning</text>
-    <text x="171" y="105" font-size="16" fill="#e2cbff">Coffee &amp; StackOverflow Into Production Apps.</text>
+    <text x="153" y="83" font-size="16" fill="#e2cbff"><tspan fill="#bb78ff">|</tspan> aka dhane · Java &amp; Spring Boot feel like my first language</text>
+    <text x="171" y="105" font-size="16" fill="#e2cbff">Currently learning networking, DevOps &amp; AWS</text>
   </g>
 </svg>
