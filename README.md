@@ -8,16 +8,19 @@ I’m an engineering graduate building a SaaS product with my team and taking on
 
 Got an ambitious project and a good offer? You have my attention.
 
+<table align="center">
+  <tr>
+    <td><img src="./assets/terminal-loop.gif" width="380" alt="A looping, syntax-highlighted code editor" /></td>
+    <td><img src="./assets/this-is-fine.gif" width="380" alt="The This Is Fine dog calmly drinks coffee in a room on fire" /></td>
+  </tr>
+</table>
+
 <p align="center">
-  <img src="./assets/this-is-fine.gif" width="380" alt="The This Is Fine dog calmly drinks coffee in a room on fire" />
-  <br />
   <em>When the ticket says “small change” and the diff touches 19 files.</em>
 </p>
 
 <p align="center">
-  <img src="./assets/threejs-code-review.webp" width="850" alt="A Counter-Strike-inspired tactical map for a code review, with an animated radar and a marker for an edge case." />
-  <br />
-  <em>Code review in Counter-Strike mode. Checked every corner. Still got flanked by an edge case.</em>
+  <img src="./assets/threejs-code-review.webp" width="850" alt="Animated tactical map with a sweeping radar and moving markers." />
 </p>
 
 ## 🛠️ Tech stack
