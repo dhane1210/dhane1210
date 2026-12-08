@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code review · Dhane</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d1117; color: #eef4eb; }
+  main {
+    position: relative;
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    width: min(100%, 1200px);
+    aspect-ratio: 10 / 3;
+    overflow: hidden;
+    padding-inline: 6%;
+    border: 1px solid #38463d;
+    border-radius: 16px;
+    background: radial-gradient(ellipse at 73% 55%, #27302a, transparent 55%), #0d1517;
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  header { position: relative; z-index: 1; font: 1.65cqw ui-monospace, monospace; }
+  .eyebrow { margin: 0; color: #9ee8ad; letter-spacing: .12em; }
+  h1 { margin: .18em 0 .26em; font: 800 5.6cqw/.95 system-ui, sans-serif; letter-spacing: -.06em; }
+  .status { margin: 0; color: #ffc287; }
+</style>
+<main>
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <p class="eyebrow">COUNTER-STRIKE MODE</p>
+    <h1>Code review</h1>
+    <p class="status">● Edge case spotted</p>
+  </header>
+</main>
+<script type="module">
+  import * as THREE from '../node_modules/three/build/three.module.js'
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas: document.querySelector('canvas'), alpha: true, antialias: true,
+  })
+  renderer.setSize(1200, 360, false)
+  const scene = new THREE.Scene()
+  const camera = new THREE.OrthographicCamera(-7.2, 7.2, 2.16, -2.16, .1, 30)
+  camera.position.set(0, 7.2, 8)
+  camera.lookAt(0, 0, 0)
+
+  const map = new THREE.Group()
+  map.position.set(3.1, -.15, 0)
+  map.rotation.y = -.16
+  scene.add(map)
+
+  const solid = color => new THREE.MeshStandardMaterial({ color, roughness: .84 })
+  const glow = color => new THREE.MeshBasicMaterial({ color })
+  const stone = solid('#8f795c')
+  const roof = solid('#a8926d')
+  const wood = solid('#774b38')
+  const gold = glow('#ffac69')
+  const green = glow('#9ee8ad')
+  const unit = new THREE.BoxGeometry()
+
+  function block(material, x, y, z, w, h, d) {
+    const mesh = new THREE.Mesh(unit, material)
+    mesh.position.set(x, y, z)
+    mesh.scale.set(w, h, d)
+    map.add(mesh)
+    return mesh
+  }
+
+  block(solid('#30453d'), 0, -.23, 0, 6.05, .35, 3.85)
+  block(solid('#4d4c39'), 0, -.045, 0, 5.84, .05, 3.64)
+  const grid = new THREE.GridHelper(3.63, 14, '#8e9d73', '#777d5b')
+  grid.scale.x = 1.6
+  grid.position.y = -.015
+  grid.material.transparent = true
+  grid.material.opacity = .42
+  map.add(grid)
+
+  for (const [x, z, w, d, h] of [
+    [-2.2, -.92, .94, 1.20, .55], [-.88, -1.23, 1.37, .68, .78],
+    [.8, -.8, 1.19, .68, .64], [2.38, -1.05, .57, 1.34, .48],
+    [-1.48, .56, .44, 1.00, .5], [.03, .46, .94, .53, .5],
+    [1.84, .96, 1.13, .59, .62], [2.63, .25, .28, 1.1, .38],
+  ]) {
+    block(stone, x, h / 2, z, w, h, d)
+    block(roof, x, h, z, w + .06, .07, d + .06)
+  }
+
+  for (const [x, z] of [[-2.27, .37], [-2.36, .82], [.92, 1.42], [1.26, 1.43], [1.69, -.23]]) {
+    block(wood, x, .13, z, .28, .26, .27)
+    block(roof, x, .23, z, .29, .043, .278)
+  }
+
+  function ring(material, x, z, radius) {
+    const mesh = new THREE.Mesh(new THREE.RingGeometry(radius * .89, radius, 36), material)
+    mesh.rotation.x = -Math.PI / 2
+    mesh.position.set(x, .025, z)
+    map.add(mesh)
+    return mesh
+  }
+
+  ring(green, -2.19, 1.37, .27)
+  ring(gold, 1.73, -.28, .38)
+  const pulse = ring(gold, 1.73, -.28, .48)
+
+  const route = new THREE.CatmullRomCurve3([
+    [-2.19, 1.37], [-.97, 1.36], [-.71, -.30], [.03, -.39], [.49, -.14], [1.73, -.28],
+  ].map(([x, z]) => new THREE.Vector3(x, .04, z)))
+  for (let i = 0; i <= 26; i++) {
+    const { x, z } = route.getPointAt(i / 26)
+    block(green, x, .025, z, .039, .025, .039)
+  }
+  const cursor = new THREE.Mesh(new THREE.OctahedronGeometry(.14), green)
+  map.add(cursor)
+  const edgeCase = new THREE.Mesh(new THREE.OctahedronGeometry(.16), gold)
+  edgeCase.position.set(1.73, .35, -.28)
+  map.add(edgeCase)
+
+  const radar = new THREE.Group()
+  radar.position.set(2.28, .03, 1.42)
+  map.add(radar)
+  const sweep = new THREE.Mesh(
+    new THREE.CircleGeometry(.42, 28, 0, Math.PI / 2.8),
+    new THREE.MeshBasicMaterial({ color: '#9ee8ad', transparent: true, opacity: .38 }),
+  )
+  sweep.rotation.x = -Math.PI / 2
+  radar.add(sweep)
+  ring(green, 2.28, 1.42, .43)
+
+  scene.add(new THREE.HemisphereLight('#fff1c7', '#525f65', 2.2))
+  const light = new THREE.DirectionalLight('#ffe1b5', 2)
+  light.position.set(-3, 7, 4)
+  scene.add(light)
+
+  window.renderFrame = phase => {
+    const angle = phase * 2 * Math.PI
+    map.rotation.y = -.16 + .045 * Math.sin(angle)
+    const progress = .5 - .5 * Math.cos(angle)
+    cursor.position.copy(route.getPointAt(progress))
+    cursor.position.y = .25
+    cursor.rotation.y = angle
+    edgeCase.rotation.y = -angle
+    edgeCase.position.y = .34 + .08 * Math.sin(angle)
+    radar.rotation.y = angle
+    pulse.scale.setScalar(1 + .17 * Math.sin(2 * angle))
+    renderer.render(scene, camera)
+  }
+
+  window.renderFrame(0)
+  const exporting = new URLSearchParams(location.search).has('render')
+  if (!exporting && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const start = performance.now()
+    renderer.setAnimationLoop(now => window.renderFrame(((now - start) / 4000) % 1))
+  }
+</script>
+</html>

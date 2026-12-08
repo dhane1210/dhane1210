@@ -6,8 +6,15 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
 const root = new URL('../', import.meta.url)
+const variants = {
+  hero: { page: '/threejs-banner/index.html', file: 'threejs-hero.webp' },
+  review: { page: '/threejs-banner/code-review.html', file: 'threejs-code-review.webp' },
+}
+const name = process.argv[2] ?? 'hero'
+if (!Object.hasOwn(variants, name)) throw new Error('Choose hero or review')
+const variant = variants[name]
 const frames = await mkdtemp(join(tmpdir(), 'dhane-banner-'))
-const output = fileURLToPath(new URL('assets/threejs-hero.webp', root))
+const output = fileURLToPath(new URL(`assets/${variant.file}`, root))
 const fps = 12
 const frameCount = 4 * fps
 let browser
@@ -23,7 +30,7 @@ try {
   })
   page.on('pageerror', error => console.error(error))
   const resources = new Map([
-    ['/threejs-banner/index.html', 'text/html'],
+    [variant.page, 'text/html'],
     ['/node_modules/three/build/three.module.js', 'text/javascript'],
     ['/node_modules/three/build/three.core.js', 'text/javascript'],
   ])
@@ -34,7 +41,7 @@ try {
     const path = fileURLToPath(new URL(url.pathname.slice(1), root))
     return route.fulfill({ path, contentType })
   })
-  await page.goto('http://banner.local/threejs-banner/index.html?render')
+  await page.goto(`http://banner.local${variant.page}?render`)
   await page.waitForFunction(() => typeof window.renderFrame === 'function', null, { timeout: 10000 })
 
   for (let frame = 0; frame < frameCount; frame++) {

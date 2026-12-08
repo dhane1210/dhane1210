@@ -11,17 +11,14 @@ Got an ambitious project and a good offer? You have my attention.
 <p align="center">
   <img src="./assets/this-is-fine.gif" width="380" alt="The This Is Fine dog calmly drinks coffee in a room on fire" />
   <br />
-  <em>When the API works on localhost and AWS asks which security group you meant.</em>
+  <em>When the ticket says “small change” and the diff touches 19 files.</em>
 </p>
 
-## 🖥️ `dhane@ubuntu:~$ cat /etc/vibes.conf`
-
-```yaml
-OS: Ubuntu Linux
-Currently learning: Networking, DevOps, and AWS
-Currently building: A SaaS product with my team
-Mood: It worked before I touched the route table
-```
+<p align="center">
+  <img src="./assets/threejs-code-review.webp" width="850" alt="A Counter-Strike-inspired tactical map for a code review, with an animated radar and a marker for an edge case." />
+  <br />
+  <em>Code review in Counter-Strike mode. Checked every corner. Still got flanked by an edge case.</em>
+</p>
 
 ## 🛠️ Tech stack
 
