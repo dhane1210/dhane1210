@@ -18,10 +18,11 @@ Got an ambitious project and a good offer? You have my attention.
 <p align="center">
   <em>When the ticket says “small change” and the diff touches 19 files.</em>
 </p>
-
+<!--
 <p align="center">
   <img src="./assets/threejs-code-review.webp" width="850" alt="Animated tactical map with a sweeping radar and moving markers." />
 </p>
+-->
 
 ## 🛠️ Tech stack
 
