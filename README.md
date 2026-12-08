@@ -1,67 +1,78 @@
-<!-- ANIMATED TYPING HERO BANNER -->
+<!-- CHILL GUY HERO HEADER -->
 <p align="center">
-  <a href="https://git.io">
-    <img src="https://demolab.com" alt="Typing SVG" />
-  </a>
+  <img src="https://demolab.com" alt="Chill Guy Typing SVG" />
 </p>
 
-<!-- NEON SOCIAL & STATUS BADGES -->
+<!-- MEME GIF + REAL STATUS -->
 <p align="center">
+  <img src="https://giphy.com" width="380" alt="This is fine meme" />
+</p>
+
+<p align="center">
+  <em>"When the AWS server crashes at 2 AM, but you're just a chill guy who pushed to main without testing."</em>
+</p>
+
+<!-- SNEAKY RICKROLL & SOCIAL LINKS -->
+<p align="center">
+  <a href="https://youtube.com">
+    <img src="https://shields.io📄_Download_Resume-PDF-00F7FF?style=for-the-badge" alt="Totally Real Resume" />
+  </a>
+  <a href="https://youtube.com">
+    <img src="https://shields.io🚀_Secret_AI_Project-Live_Demo-8A2BE2?style=for-the-badge" alt="Secret Project" />
+  </a>
   <img src="https://komarev.com" alt="Profile Views" />
-  <a href="https://github.com">
-    <img src="https://shields.io" alt="Followers" />
-  </a>
 </p>
 
-<br/>
+---
 
-<!-- TERMINAL NEOFETCH SYSTEM CARD -->
-```bash
-dhane@ubuntu-dev:~\$ neofetch --profile
-```
+### 🖥️ `dhane@ubuntu:~$ cat /etc/vibes.conf`
 
 ```yaml
-OS:          Ubuntu Linux / Dockerized Environments
-Role:        Full-Stack Engineer • Cloud Architect • ML Explorer
-Core Stack:  TypeScript • Next.js • React • Python • Node.js
-Cloud/Infra: AWS (SQS, EC2, S3) • Docker • WebRTC • CI/CD
-Current Lab: Real-time communication & intelligent SaaS systems
-Status:      ⚡ Shipping code & exploring 3D web experiences
+OS:             Ubuntu Linux (I use Arch btw... just kidding)
+Current Mood:   Just a chill guy debugging WebRTC & AWS SQS
+Superpower:     Deleting 500 lines of code and calling it "refactoring"
+Weakness:       CSS centering & forgetting `sudo`
+Coffee Intake:  Yes
 ```
 
-<br/>
+---
 
-<!-- TECH STACK ARSENAL -->
-<h2 align="center">⚡ Tech Stack & Architecture</h2>
+### 🛠️ Tools I Pretend to Master
 
 <p align="center">
   <img src="https://skillicons.dev" alt="Tech Stack" />
 </p>
 
-<br/>
+* **Frontend:** Next.js, React, TypeScript, Tailwind *(making buttons look pretty)*
+* **Backend & Cloud:** Node.js, Python, AWS (SQS, EC2, S3), Docker *(making servers survive)*
+* **Real-Time & AI:** WebRTC, PyTorch *(making computers talk and think)*
 
-<!-- 3D ISOMETRIC CONTRIBUTION SKYLINE -->
-<h2 align="center">🏙️ 3D Contribution Skyline</h2>
-<p align="center">
-  <!-- This image auto-updates daily once you add the GitHub Action in Step 3 -->
-  <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Graph" width="100%" />
-</p>
+---
 
-<br/>
-
-<!-- GITHUB ANALYTICS & STREAK CARDS -->
-<h2 align="center">📊 Live Telemetry & Stats</h2>
+### 📊 Proof That I Actually Code
 
 <p align="center">
-  <img height="175em" src="https://vercel.app" alt="GitHub Stats" />
-  <img height="175em" src="https://vercel.app" alt="Top Languages" />
+  <img height="170em" src="https://vercel.app" alt="GitHub Stats" />
+  <img height="170em" src="https://vercel.app" alt="Top Languages" />
 </p>
 
 <p align="center">
   <img src="https://demolab.com" alt="GitHub Streak" />
 </p>
 
-<!-- ANIMATED WAVE FOOTER -->
+---
+
+<details>
+  <summary><b>🎁 Click here for a free PS5 / Senior Developer job offer</b></summary>
+  <br/>
+  <p align="center">
+    <img src="https://giphy.com" width="350" alt="Never Gonna Give You Up" />
+    <br/>
+    <b>Never gonna give you up, never gonna let your build down. 🕺</b>
+  </p>
+</details>
+
+<!-- WAVE FOOTER -->
 <p align="center">
   <img src="https://vercel.app" width="100%" />
 </p>
