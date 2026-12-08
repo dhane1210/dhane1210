@@ -29,65 +29,212 @@
   }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   header { position: relative; z-index: 1; font-family: system-ui, sans-serif; }
-  .handle, .focus { font-family: ui-monospace, Consolas, monospace; }
+  .handle { font-family: ui-monospace, Consolas, monospace; }
   .handle { font-size: 1.7cqw; letter-spacing: .16em; color: #7ffbf3; }
   h1 { margin: .09em 0 .08em; font-size: 7.8cqw; letter-spacing: -.065em; line-height: 1; }
-  .specialty { margin: .65em 0 .6em; font-size: 2.5cqw; color: #d9c3ff; }
-  .focus { margin: 0; font-size: 1.55cqw; color: #a7b5ce; }
 </style>
 <main>
   <canvas aria-hidden="true"></canvas>
   <header>
     <div class="handle">@dhane1210</div>
     <h1>Dhanesha</h1>
-    <p class="specialty">Java &amp; Spring Boot</p>
-    <p class="focus">Networking / DevOps / AWS</p>
   </header>
 </main>
 <script type="module">
   import * as THREE from '../node_modules/three/build/three.module.js'
 
-  const canvas = document.querySelector('canvas')
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+  const renderer = new THREE.WebGLRenderer({
+    canvas: document.querySelector('canvas'), alpha: true, antialias: true,
+  })
   renderer.setSize(1200, 360, false)
 
   const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(43, 1200 / 360, .1, 45)
-  camera.position.set(0, 2.25, 8.4)
+  const camera = new THREE.OrthographicCamera(-7, 7, 2.1, -2.1, .1, 40)
+  camera.position.set(0, 3.2, 13)
   camera.lookAt(0, 0, 0)
 
-  const grid = new THREE.GridHelper(17, 32, 0x5c6899, 0x384972)
-  grid.position.set(4, -1.9, -1.3)
-  grid.material.transparent = true
-  grid.material.opacity = .29
-  scene.add(grid)
+  const setup = new THREE.Group()
+  setup.position.set(3.25, -.1, 0)
+  scene.add(setup)
 
-  const geometry = new THREE.TorusKnotGeometry(1, .29, 96, 12)
-  const cyan = new THREE.Color('#17edff')
-  const purple = new THREE.Color('#ac5fff')
-  const positions = geometry.getAttribute('position')
-  const colors = new Float32Array(positions.count * 3)
-  const shade = new THREE.Color()
-  for (let i = 0; i < positions.count; i++) {
-    const mix = .5 + .5 * Math.sin(positions.getX(i) * 1.65 + positions.getY(i) * .7)
-    shade.copy(cyan).lerp(purple, mix).toArray(colors, i * 3)
+  const solid = color => new THREE.MeshStandardMaterial({ color, roughness: .73 })
+  const glow = color => new THREE.MeshBasicMaterial({ color })
+  const shell = solid('#29334f')
+  const desk = solid('#283756')
+  const dark = solid('#101628')
+  const keys = solid('#7e8fb9')
+  const cyan = glow('#57f8ee')
+  const pink = glow('#ff72b5')
+  const lavender = glow('#b396ff')
+  const boxGeometry = new THREE.BoxGeometry()
+  const circleGeometry = new THREE.RingGeometry(.76, 1, 28)
+
+  function box(material, x, y, z, width, height, depth, parent = setup) {
+    const mesh = new THREE.Mesh(boxGeometry, material)
+    mesh.position.set(x, y, z)
+    mesh.scale.set(width, height, depth)
+    parent.add(mesh)
+    return mesh
   }
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
 
-  const knot = new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({
-    vertexColors: true, shininess: 64, specular: 0xc9deff,
-    emissive: 0x21103d, emissiveIntensity: .65,
-  }))
-  knot.position.set(3.05, .12, 0)
-  scene.add(knot, new THREE.HemisphereLight(0xe5f4ff, 0x493070, 1.65))
-  const key = new THREE.DirectionalLight(0xd8fbff, 1.45)
-  key.position.set(3, 5, 5)
-  scene.add(key)
+  box(desk, 0, -1.13, 0, 5.8, .18, 2.4)
+  box(lavender, 0, -1.155, 1.21, 5.65, .022, .02)
+  for (const x of [-2.62, 2.62]) box(dark, x, -1.54, .55, .2, .72, .25)
 
-  const period = 4
+  const display = new THREE.Group()
+  display.position.set(-.42, .35, -.52)
+  display.rotation.y = -.1
+  setup.add(display)
+  box(shell, 0, 0, 0, 2.7, 1.65, .25, display)
+  box(dark, 0, -.98, 0, .2, .45, .25, display)
+  box(shell, 0, -1.27, .13, .95, .1, .58, display)
+  box(cyan, 1.19, -.73, .14, .095, .025, .025, display)
+
+  const screen = document.createElement('canvas')
+  screen.width = 256
+  screen.height = 144
+  const ctx = screen.getContext('2d')
+  const texture = new THREE.CanvasTexture(screen)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.magFilter = THREE.NearestFilter
+  const screenMaterial = new THREE.MeshBasicMaterial({ map: texture })
+  box(screenMaterial, 0, .025, .128, 2.49, 1.43, .015, display)
+
+  function polygon(ctx, color, points) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    for (const [x, y] of points) ctx.lineTo(x, y)
+    ctx.closePath()
+    ctx.fill()
+  }
+
+  function drawGame(angle) {
+    ctx.fillStyle = '#161533'
+    ctx.fillRect(0, 0, 256, 144)
+    ctx.fillStyle = '#ff689e'
+    ctx.beginPath()
+    ctx.arc(176, 50, 26, 0, Math.PI * 2)
+    ctx.fill()
+    polygon(ctx, '#3c3169', [[0, 90], [27, 50], [55, 73], [87, 40], [133, 87], [204, 55], [256, 91]])
+    ctx.fillStyle = '#25254c'
+    ctx.fillRect(0, 92, 256, 52)
+    polygon(ctx, '#4b447a', [[118, 92], [142, 92], [217, 144], [38, 144]])
+    ctx.strokeStyle = '#d9b2ff'
+    for (let y = 98; y < 144; y += 11) {
+      ctx.beginPath()
+      ctx.moveTo(128, y)
+      ctx.lineTo(128, y + 4)
+      ctx.stroke()
+    }
+    const x = 126 + Math.round(18 * Math.sin(angle))
+    polygon(ctx, '#72fff4', [[x, 101], [x - 18, 124], [x, 120], [x + 18, 124]])
+    ctx.fillStyle = '#edfaff'
+    ctx.fillRect(x - 3, 110, 6, 5)
+    ctx.fillStyle = '#0c102b40'
+    for (let y = 0; y < 144; y += 4) ctx.fillRect(0, y, 256, 1)
+    texture.needsUpdate = true
+  }
+
+  const tower = new THREE.Group()
+  tower.position.set(1.73, -.02, -.42)
+  tower.rotation.y = -.14
+  setup.add(tower)
+  box(shell, 0, 0, 0, .85, 2.03, .88, tower)
+  box(dark, 0, 0, .449, .71, 1.88, .03, tower)
+  const fans = [.55, 0, -.55].map(y => {
+    const fan = new THREE.Group()
+    fan.position.set(0, y, .485)
+    tower.add(fan)
+    const ring = new THREE.Mesh(circleGeometry, lavender)
+    ring.scale.setScalar(.225)
+    fan.add(ring)
+    for (let i = 0; i < 3; i++) {
+      const blade = box(i === 0 ? cyan : pink, 0, 0, 0, .035, .37, .012, fan)
+      blade.rotation.z = i * Math.PI / 3
+    }
+    return fan
+  })
+
+  box(dark, -.48, -1.005, .67, 1.62, .075, .56)
+  for (let row = 0; row < 3; row++) {
+    for (let column = 0; column < 10; column++) {
+      box(row === 2 ? lavender : keys, -1.17 + column * .153, -.961, .49 + row * .16, .11, .028, .11)
+    }
+  }
+
+  const controller = new THREE.Group()
+  controller.position.set(1.35, -.96, .67)
+  controller.rotation.y = .18
+  setup.add(controller)
+  box(shell, 0, 0, 0, .69, .115, .33, controller)
+  for (const side of [-1, 1]) {
+    const grip = box(shell, side * .28, -.018, .13, .23, .11, .43, controller)
+    grip.rotation.y = side * .36
+  }
+  box(keys, -.19, .064, -.012, .16, .025, .047, controller)
+  box(keys, -.19, .064, -.012, .047, .025, .16, controller)
+  for (const [x, z] of [[.18, -.066], [.24, -.014], [.18, .04], [.12, -.014]]) {
+    box(pink, x, .064, z, .036, .027, .036, controller)
+  }
+
+  const comic = document.createElement('canvas')
+  comic.width = 96
+  comic.height = 128
+  const ink = comic.getContext('2d')
+  ink.fillStyle = '#fbe6c4'
+  ink.fillRect(0, 0, 96, 128)
+  ink.fillStyle = '#2e2351'
+  for (const [x, y, w, h] of [[6, 7, 84, 62], [6, 75, 38, 45], [50, 75, 40, 45]]) {
+    ink.fillRect(x, y, w, h)
+  }
+  polygon(ink, '#ff64ac', [[48, 13], [56, 29], [78, 20], [68, 42], [86, 54], [60, 55], [49, 65], [39, 53], [13, 58], [26, 40], [14, 21], [39, 28]])
+  polygon(ink, '#73f0e8', [[62, 26], [50, 42], [61, 42], [35, 57], [43, 43], [33, 43]])
+  ink.fillStyle = '#9b7cf7'
+  ink.fillRect(10, 82, 29, 23)
+  ink.fillStyle = '#ffcb80'
+  ink.beginPath()
+  ink.ellipse(70, 93, 14, 10, -.2, 0, Math.PI * 2)
+  ink.fill()
+  polygon(ink, '#ffcb80', [[66, 96], [57, 109], [72, 98]])
+  const cover = new THREE.CanvasTexture(comic)
+  cover.colorSpace = THREE.SRGBColorSpace
+  const comicBook = new THREE.Group()
+  comicBook.position.set(-2.24, -.61, -.4)
+  comicBook.rotation.set(-.19, .22, .13)
+  setup.add(comicBook)
+  box(shell, 0, 0, 0, .61, .82, .07, comicBook)
+  box(new THREE.MeshBasicMaterial({ map: cover }), 0, 0, .037, .59, .8, .01, comicBook)
+
+  for (const [index, color] of [lavender, pink].entries()) {
+    const y = -.98 + index * .12
+    box(dark, 2.42, y, .16, .59, .1, .42)
+    box(color, 2.42, y, .374, .41, .042, .01)
+  }
+
+  const tv = new THREE.Group()
+  tv.position.set(2.4, -.58, .19)
+  tv.rotation.y = -.21
+  setup.add(tv)
+  box(shell, 0, 0, 0, .6, .46, .3, tv)
+  box(dark, -.055, 0, .154, .41, .33, .02, tv)
+  box(glow('#4d6096'), -.055, 0, .168, .35, .26, .013, tv)
+  for (const y of [-.065, 0, .065]) box(lavender, -.055, y, .175, .3, .011, .01, tv)
+  box(cyan, .215, -.075, .159, .041, .035, .023, tv)
+  for (const side of [-1, 1]) {
+    const antenna = box(keys, side * .058, .315, -.045, .023, .23, .023, tv)
+    antenna.rotation.z = side * -.51
+  }
+
+  scene.add(new THREE.HemisphereLight('#d8e3ff', '#514678', 2.1))
+  const keyLight = new THREE.DirectionalLight('#c4e7ff', 2.4)
+  keyLight.position.set(-3, 6, 4)
+  scene.add(keyLight)
+
   window.renderFrame = phase => {
-    const angle = phase * Math.PI * 2
-    knot.rotation.set(.48 + .28 * Math.sin(angle), angle, -.27 + .14 * Math.cos(angle))
+    const angle = phase * 2 * Math.PI
+    setup.rotation.y = -.12 + .06 * Math.sin(angle)
+    fans.forEach((fan, index) => { fan.rotation.z = angle * 2 + index * .3 })
+    drawGame(angle)
     renderer.render(scene, camera)
   }
 
@@ -95,7 +242,7 @@
   const exporting = new URLSearchParams(location.search).has('render')
   if (!exporting && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const start = performance.now()
-    renderer.setAnimationLoop(now => window.renderFrame(((now - start) / 1000 % period) / period))
+    renderer.setAnimationLoop(now => window.renderFrame(((now - start) / 4000) % 1))
   }
 </script>
 </html>

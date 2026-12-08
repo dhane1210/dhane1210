@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="./assets/threejs-hero.webp" width="850" alt="Dhanesha (@dhane1210). Java and Spring Boot, networking, DevOps, and AWS." />
+  <img src="./assets/threejs-hero.webp" width="850" alt="Dhanesha (@dhane1210) beside a neon desktop setup." />
 </p>
 
 ## Hey, I’m Dhanesha (aka dhane) 👋
 
-I’m an engineering graduate, currently job hunting, freelancing, and building a SaaS product with my team. Java and Spring Boot feel like my first language. These days I’m learning networking, DevOps, and AWS so I can get better at keeping the software I build running.
+I’m an engineering graduate building a SaaS product with my team and taking on freelance projects. I spend a lot of time figuring out what happens between my code and the network. Lately that means networking, DevOps, and AWS.
 
-My job hunt still says `Pending`. My side projects have no such setting.
+Got an ambitious project and a good offer? You have my attention.
 
 <p align="center">
   <img src="./assets/this-is-fine.gif" width="380" alt="The This Is Fine dog calmly drinks coffee in a room on fire" />
@@ -18,8 +18,6 @@ My job hunt still says `Pending`. My side projects have no such setting.
 
 ```yaml
 OS: Ubuntu Linux
-Status: Open to engineering roles and freelance work
-First language: Java + Spring Boot
 Currently learning: Networking, DevOps, and AWS
 Currently building: A SaaS product with my team
 Mood: It worked before I touched the route table
@@ -36,14 +34,14 @@ Mood: It worked before I touched the route table
 | DevOps & Cloud | AWS, Linux, networking | Learning how to ship a service and trace the packet when it goes missing. |
 | Testing & Tools | JUnit, Mockito, Git, Postman | Testing expectations, exercising endpoints, and finding the commit where mine diverged from reality. |
 
-## 🌆 3D Contribution Skyline
+## Contributions
 
 <p align="center">
-  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="850" alt="Dhane's GitHub contributions as an isometric skyline" />
+  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="850" alt="Dhane's GitHub contributions as a 3D calendar" />
 </p>
 
 <details>
-  <summary>🎁 Click here for a free PS5 / Senior Developer job offer</summary>
+  <summary>🎁 Unlock the bonus level</summary>
 
   <p align="center">
     <img src="./assets/rickroll.gif" width="350" alt="Rick Astley performing Never Gonna Give You Up" />
